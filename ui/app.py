@@ -2,7 +2,7 @@ import requests
 import streamlit as st
 from datetime import date
 
-API_BASE_URL = "http://127.0.0.1:8000"
+API_BASE_URL = "http://192.168.1.138:8000"
 
 st.set_page_config(page_title="Habit Tracker", page_icon="✅", layout="centered")
 st.title("✅ Habit Tracker")
