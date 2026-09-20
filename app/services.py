@@ -30,6 +30,9 @@ class HabitService:
 
     def list_habits(self) -> list[models.Habit]:
         return self.repo.list_all()
+    def reset_streak(self, habit_id: int) -> None:
+        self.get_habit_or_404(habit_id)
+        self.repo.delete_logs(habit_id)
 
     def delete_habit(self, habit_id: int) -> None:
         habit = self.get_habit_or_404(habit_id)

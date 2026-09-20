@@ -18,6 +18,9 @@ def _to_read(habit, service: HabitService) -> schemas.HabitRead:
     read.current_streak = service.current_streak(habit.id)
     return read
 
+@router.delete("/{habit_id}/logs", status_code=status.HTTP_204_NO_CONTENT)
+def reset_streak(habit_id: int, service: HabitService = Depends(get_service)):
+    service.reset_streak(habit_id)
 
 @router.post("", response_model=schemas.HabitRead, status_code=status.HTTP_201_CREATED)
 def create_habit(data: schemas.HabitCreate, service: HabitService = Depends(get_service)):
