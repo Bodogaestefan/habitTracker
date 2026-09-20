@@ -31,6 +31,12 @@ class HabitRepository:
         self.db.delete(habit)
         self.db.commit()
 
+    def delete_logs(self, habit_id: int) -> None:
+        self.db.query(models.HabitLog).filter(
+            models.HabitLog.habit_id == habit_id
+        ).delete()
+        self.db.commit()
+
     def add_log(self, habit_id: int, data: schemas.HabitLogCreate) -> models.HabitLog:
         log = models.HabitLog(
             habit_id=habit_id, completed_on=data.completed_on, notes=data.notes
